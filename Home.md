@@ -15,6 +15,7 @@ positioned itself as a tech-driven wellness company for women.
 
 - > **Urška Sršen**: Bellabeat’s co-founder and Chief Creative Officer.
 
+
 - > **Sando Mur**: Mathematician and Bellabeat’s cofounder; key member of the Bellabeat executive team.
 
 - >**Bellabeat marketing analytics team** : A team of data analysts responsible for collecting, analyzing, and reporting data that helps guide Bellabeat’s marketing strategy. You joined this team six months ago and have been busy learning about Bellabeat’s mission and business goals — as well as how you, as a junior data analyst, can help Bellabeat achieve them.
@@ -192,4 +193,70 @@ See this link https://lubridate.tidyverse.org/
 https://rpkgs.datanovia.com/ggpubr/
 
 9. This generic function fits a nonlinear mixed-effects model in the formulation described in Lindstrom and Bates (1990) but allows for nested random effects. The within-group errors are allowed to be correlated and/or have unequal variances.
-https://www.rdocumentation.org/packages/nlme/versions/3.1-160/topics/nlme
+https://www.rdocumentation.org/packages/nlme/versions/3.1-160/topics/nlme.
+
+```
+#install packages
+install.packages('tidyverse')
+install.packages('dplyr')
+install.packages('janitor')
+install.packages('skimr')
+install.packages('lubridate')
+install.packages('ggplot2')
+
+```
+
+```
+#library
+library(tidyverse)
+library(dplyr)
+library(janitor)
+library(skimr)
+library(ggplot2)
+library(lubridate)
+library(corrplot)
+library(ggpubr)
+library(nlme)
+library(SimDesign)
+library(caret)
+library(caTools)
+library(rmarkdown)
+
+```
+
+### 2. read dataset
+
+read 8 dataset
+
+```
+dailyActivity <- read_csv("dataset/dailyActivity_merged.csv")
+heartrateSecond <- read_csv("dataset/heartrate_seconds_merged.csv")
+hourlyCalories <- read_csv("dataset/hourlyCalories_merged.csv")
+hourlyIntensities <- read_csv("dataset/hourlyIntensities_merged.csv")
+hourlySteps <- read_csv("dataset/hourlySteps_merged.csv")
+mets <- read_csv("dataset/minuteMETsNarrow_merged.csv")
+sleepDay <-read_csv("dataset/sleepDay_merged.csv")
+weightLogInfo <- read_csv("dataset/weightLogInfo_merged.csv")
+
+```
+### 3. summary
+
+-Let's see a summary of each dataset.
+
+```
+skim_without_charts(dailyActivity)
+skim_without_charts(sleepDay)
+skim_without_charts(heartrateSecond)
+skim_without_charts(hourlyCalories)
+skim_without_charts(hourlyIntensities)
+skim_without_charts(hourlyIntensities)
+skim_without_charts(mets)
+skim_without_charts(weightLogInfo)
+
+```
+
+ In all datasets, as you can see, Columns are more spread than others that's because the columns that have a low standard deviation are clustered around the mean.
+
+In daily activity (dataset01) the TotalDistance and TrackerDistance look the same, also the majority of columns are non-normally distributed.
+
+The majority of columns are non-normally distributed and are skewed to the right, and some of them are flattened.
