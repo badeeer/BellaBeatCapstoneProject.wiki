@@ -451,3 +451,94 @@ str(heartrateSecond)
 
 ```
 
+**Note that each dataset that remaining (hourlyCalories,  hourlyIntensities, hourlySteps, mets, sleepDay, and 
+weightLogInfo), we will do the same as we did in dailyActivity and heartrateSecond except for some changes we will mention in the right place**
+
+3- hourlyCaloires: convert the ActivityHour to DateTime and separate it into the month, day, year, day of the week, and hour.
+    
+3.1- convert the ActivityHour to DateTime.
+
+```
+#convert the hourlyCalories to DateTime
+hourlyCalories <- hourlyCalories %>% 
+  mutate(ActivityHour = as.POSIXct(ActivityHour, format ="%m/%d/%Y %I:%M:%S %p" , tz=Sys.timezone()))
+
+```
+
+3.2- separate the month, day, year, day of week, and hour.
+
+```
+#separate the Month, Day, Year, Hour, Month, Second, and Day of the week
+hourlyCalories$Month <- format(as.POSIXct(hourlyCalories$ActivityHour), format = "%m")
+hourlyCalories$Day <- format(as.POSIXct(hourlyCalories$ActivityHour), format = "%d")
+hourlyCalories$Year <- format(as.POSIXct(hourlyCalories$ActivityHour), format = "%Y")
+hourlyCalories$DayOfWeek <- format(as.POSIXct(hourlyCalories$ActivityHour), format = "%a")
+hourlyCalories$Hour <- format(as.POSIXct(hourlyCalories$ActivityHour), format = "%I")
+
+```
+
+3.3 the structure and the column names 
+
+```
+colnames(hourlyCalories)
+str(hourlyCalories)
+
+```
+
+4. hourlyIntensities: convert the ActivityHour to DateTime and separates it into the month, day, year, day of the week, and hour.
+    
+4.1- convert the ActivityHour to DateTime.
+
+```{r}
+hourlyIntensities <- hourlyIntensities %>% 
+  mutate(ActivityHour = as.POSIXct(ActivityHour, format ="%m/%d/%Y %I:%M:%S %p" , tz=Sys.timezone()))
+
+```
+
+4.2- separate the ActivityHour into the month, day, year, and hour
+```
+#separate the Month, Day, Year, Hour, Month, Second, and Day of the week
+hourlyIntensities$Month <- format(as.POSIXct(hourlyIntensities$ActivityHour), format = "%m")
+hourlyIntensities$Day <- format(as.POSIXct(hourlyIntensities$ActivityHour), format = "%d")
+hourlyIntensities$Year <- format(as.POSIXct(hourlyIntensities$ActivityHour), format = "%Y")
+hourlyIntensities$DayOfWeek <- format(as.POSIXct(hourlyIntensities$ActivityHour), format = "%a")
+hourlyIntensities$Hour <- format(as.POSIXct(hourlyIntensities$ActivityHour), format = "%I")
+
+```
+
+4.3- Structure and column names of hourlyIntensities.
+
+```
+str(hourlyIntensities)
+colnames(hourlyIntensities)
+```
+
+5- hourlySteps: **same as  the hourlyCalories and hourlyIntensities**
+
+5.1
+```
+#convert to ActivityHour in hourly steps to be DateTime
+hourlySteps <- hourlySteps %>% 
+  mutate(ActivityHour = as.POSIXct(ActivityHour, format ="%m/%d/%Y %I:%M:%S %p" , tz=Sys.timezone()))
+
+```
+
+
+5.2
+```{r}
+#separate the Month, Day, Year, Hour, Month, Second, and Day of the week
+hourlySteps$Month <- format(as.POSIXct(hourlySteps$ActivityHour), format = "%m")
+hourlySteps$Day <- format(as.POSIXct(hourlySteps$ActivityHour), format = "%d")
+hourlySteps$Year <- format(as.POSIXct(hourlySteps$ActivityHour), format = "%Y")
+hourlySteps$DayOfWeek <- format(as.POSIXct(hourlySteps$ActivityHour), format = "%a")
+hourlySteps$Hour <- format(as.POSIXct(hourlySteps$ActivityHour), format = "%I")
+```
+
+5.3:  structure and colnames of hourlySteps.
+
+```
+#convert ActivityHour in houlrySteps
+colnames(hourlySteps)
+str(hourlySteps)
+
+```
