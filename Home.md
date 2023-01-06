@@ -257,3 +257,69 @@ skim_without_charts(weightLogInfo)
 
  In all datasets, as you can see, Columns are more spread than others that's because the columns that have a low standard deviation are clustered around the mean.
 In daily activity (dataset01) the TotalDistance and TrackerDistance look the same, also the majority of columns are non-normally distributed, and are skewed to the right, and some of them are flattened.
+
+### 4. Number of Id in each dataset 
+
+- I used the n_distinct() to calculate the number of distinct Id in each dataset. 
+
+```
+n_distinct(dailyActivity$Id) 
+n_distinct(heartrateSecond$Id)
+n_distinct(hourlyCalories$Id)
+n_distinct(hourlyIntensities$Id)
+n_distinct(hourlySteps$Id)
+n_distinct(mets$Id)
+n_distinct(sleepDay$Id)
+n_distinct(weightLogInfo$Id)
+
+```
+- dailyActiviyt (Id): 33
+
+- heartrateSecond (Id): 14
+
+-hourly calorie (Id): 33
+
+-hourlyIntensities (Id): 33
+
+- hourlySteps (Id): 33
+
+- Mets (Id): 33
+
+- sleepDay (Id): 14
+
+- weightLogInfo (Id): 8
+
+### 5.Looking for duplication value 
+
+If there is any duplicated value that will affect the whole analysis.
+
+```
+sum(duplicated(dailyActivity))
+sum(duplicated(heartrateSecond))
+sum(duplicated(hourlyCalories))
+sum(duplicated(hourlyIntensities))
+sum(duplicated(hourlySteps))
+sum(duplicated(mets))
+sum(duplicated(sleepDay))
+sum(duplicated(weightLogInfo))
+
+```
+
+taken the duplicated() function of all datasets and summing up all  So there are 
+3 rows in sleepDay dataset are duplicated, let's remove it
+
+```
+sleepDay <- sleepDay %>% 
+  distinct()
+
+```
+I assigned the sleepDay dataset in the sleepDay variable and distinct all rows, 
+let's test again the sleepDay dataset if it is unique or not.
+
+```
+sum(duplicated(sleepDay))
+
+```
+
+
+
