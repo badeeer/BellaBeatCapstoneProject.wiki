@@ -256,7 +256,4 @@ skim_without_charts(weightLogInfo)
 ```
 
  In all datasets, as you can see, Columns are more spread than others that's because the columns that have a low standard deviation are clustered around the mean.
-
-In daily activity (dataset01) the TotalDistance and TrackerDistance look the same, also the majority of columns are non-normally distributed.
-
-The majority of columns are non-normally distributed and are skewed to the right, and some of them are flattened.
+In daily activity (dataset01) the TotalDistance and TrackerDistance look the same, also the majority of columns are non-normally distributed, and are skewed to the right, and some of them are flattened.
