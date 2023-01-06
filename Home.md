@@ -320,6 +320,134 @@ let's test again the sleepDay dataset if it is unique or not.
 sum(duplicated(sleepDay))
 
 ```
+### 6. Missing value 
+after we finish looking for duplicated values than will go to see the missing value.
+
+```
+#dailyActivity
+sum(is.na(dailyActivity))
+
+#heartrateSecond
+sum(is.na(heartrateSecond))
+
+#hourlyCalories
+sum(is.na(hourlyCalories))
+
+#hourlyItensities
+sum(is.na(hourlyIntensities))
+
+#hourlySteps
+sum(is.na(hourlySteps))
+#mets
+sum(is.na(mets))
+
+#sleepDays
+sum(is.na(sleepDay))
+
+#weightsLogInfo
+sum(is.na(weightLogInfo))
+
+```
+like what we did in duplicated() function when we took the duplicated() function of all datasets and summed up all, we do the same in is.na() function but searching for na value.
+so there is 65 na in weightLogInfo, let's go deeper and see which column contains na's.
 
 
+```
+sum(is.na(weightLogInfo$Id))
+sum(is.na(weightLogInfo$Date))
+sum(is.na(weightLogInfo$WeightKg))
+sum(is.na(weightLogInfo$WeightPounds))
+sum(is.na(weightLogInfo$Fat)) #65
+sum(is.na(weightLogInfo$BMI))
+sum(is.na(weightLogInfo$IsManualReport))
+sum(is.na(weightLogInfo$LogId))
+
+```
+taken the is.na() function for every column in the weightLogInfo then summing up with the sum() function.
+So the Fat columns contain 65 missing values, let's fill in this na's
+fill(): is a function that helps us to fill the missing value by selecting columns 
+[using the next or previous entry,](https://tidyr.tidyverse.org/reference/fill.html)
+
+```
+#fill all na by the previous value 
+weightLogInfo <- weightLogInfo %>% 
+  fill(Fat)
+```
+
+assigning the weightLogInfo dataset to weightLogInfo to update this 
+the dataset by filling the Fat columns let's check again the na of Fat 
+
+```
+sum(is.na(weightLogInfo$Fat)) 
+
+```
+
+
+### 7. Checking the datatypes
+
+-the datatypes are an essential thing because the analysis wouldn't work properly 
+or will lead to bias if there is an error in datatypes.
+
+1. dailyActivity: convert the ActivityDate to be in date and time, by the format of
+month, day, and year, and separate to month, day, year, and day of week.
+
+1.1 convert to date and time 
+
+```{r}
+#convert AcivityDate to dailyActivity 
+dailyActivity <- dailyActivity %>%
+  mutate(ActivityDate = (as.Date(ActivityDate, format="%m/%d/%Y")))
+```
+
+1.2 separate to month, day, year, and day of week 
+
+```{r}
+#create more columns of Month, Day, Year, DayOfWeek
+dailyActivity$Day <- format(as.POSIXct(dailyActivity$ActivityDate), format = "%d")
+dailyActivity$Month <- format(as.POSIXct(dailyActivity$ActivityDate), format = "%m")
+dailyActivity$Year <- format(as.POSIXct(dailyActivity$ActivityDate), format = "%Y")
+dailyActivity$DayOfWeek <- format(as.POSIXct(dailyActivity$ActivityDate), format = "%a")
+```
+
+-1.3 The structure of daily activity.
+
+```
+#convert time in dailyActivity to date and time 
+
+colnames(dailyActivity)
+str(dailyActivity)
+```
+
+2-heartrateSecond: convert the Time column to be in datetime then separate to day, 
+month, year, day of week, hour, minutes seconds
+
+2.1- first convert the Time to DateTime by using the as.POSIXct takes a string and converts it to a date time object by formatting it and using a specific time zone, in this case, the right format is Month/day/year hour:minute: second, and the sys.timezone returns the current time zone, lastly modified and updating it by using mutate
+
+```{r}
+heartrateSecond <- heartrateSecond %>% 
+  mutate(Time = as.POSIXct(Time, format ="%m/%d/%Y %I:%M:%S %p" , tz=Sys.timezone()))
+
+```
+
+2.2- create more columns from Time, and these columns are, day, month, year, day of the week,
+hour, minute, and second
+
+```
+#create the day, month, year, hour, minute, second
+heartrateSecond$Day <- format(as.POSIXct(heartrateSecond$Time), format = "%d")
+heartrateSecond$Month <- format(as.POSIXct(heartrateSecond$Time), format = "%m")
+heartrateSecond$Year <- format(as.POSIXct(heartrateSecond$Time), format = "%Y")
+heartrateSecond$DayOfWeek <- format(as.POSIXct(heartrateSecond$Time), format = "%a")
+heartrateSecond$Hour <- format(as.POSIXct(heartrateSecond$Time), format = "%H")
+heartrateSecond$Minute <- format(as.POSIXct(heartrateSecond$Time), format = "%M")
+heartrateSecond$Second <- format(as.POSIXct(heartrateSecond$Time), format = "%S")
+```
+
+2.3. see the structure of the columns name of heartrateSecond 
+
+```
+colnames(heartrateSecond)
+str(heartrateSecond)
+
+```
 
